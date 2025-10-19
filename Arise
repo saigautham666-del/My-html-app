@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Solo Leveling — Daily System (SAI)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --card:#0d0d0f;
+  --glow:#00fff0;
+  --accent:#00e6b8;
+  --accent2:#00aaff;
+  --amber:#ffaa00;
+  --text-primary:#e6eef0;
+  --text-secondary:#a6b0b5;
+  --muted-border:rgba(255,255,255,0.05);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:#0a0a0a;
+  font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  color:var(--text-primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Glowing animated background */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at 20% 30%, rgba(0,255,255,0.05), transparent 30%),
+              radial-gradient(circle at 80% 70%, rgba(0,230,184,0.05), transparent 30%);
+  pointer-events:none;
+  animation:glowmove 20s linear infinite;
+}
+@keyframes glowmove{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(50px,-30px);}
+  100%{transform:translate(0,0);}
+}
+
+.container{width:100%;max-width:980px}
+
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{margin:0;font-size:20px;letter-spacing:2px;color:var(--accent)}
+.subtitle{font-size:13px;color:var(--text-secondary);margin-top:6px}
+
+.card{
+  background:linear-gradient(145deg, #0c0c0d, #101013);
+  border-radius:14px;
+  padding:20px;
+  border:1px solid rgba(0,230,184,0.15);
+  box-shadow:0 0 20px rgba(0,255,255,0.1), 0 0 40px rgba(0,200,255,0.05) inset;
+  position:relative;
+  overflow:hidden;
+}
+.card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  box-shadow:0 0 60px rgba(0,255,255,0.1) inset;
+  pointer-events:none;
+}
+
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.small-btn{border-radius:12px;padding:8px 14px;border:1px solid var(--muted-border);background:transparent;color:var(--text-primary);cursor:pointer;font-weight:600;font-size:13px;transition:0.3s}
+.small-btn:hover{border-color:var(--accent);color:var(--accent)}
+.primary-btn{background:linear-gradient(90deg,var(--glow),var(--accent2));border-radius:12px;padding:8px 14px;border:none;color:#071014;font-weight:700;cursor:pointer;box-shadow:0 0 15px var(--glow),0 0 25px var(--accent2);transition:0.3s}
+.primary-btn:hover{box-shadow:0 0 25px var(--glow),0 0 40px var(--accent2)}
+.warn-btn{background:linear-gradient(90deg,var(--amber), #ffb84c);border-radius:12px;padding:8px 12px;border:none;color:#071014;font-weight:700;cursor:pointer}
+
+.tasks{list-style:none;padding:0;margin:8px 0 0 0;display:grid;gap:10px}
+.task{
+  display:flex;justify-content:space-between;align-items:center;padding:12px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#0f0f11,#131317);
+  border:1px solid rgba(0,255,255,0.06);
+  box-shadow:0 0 10px rgba(0,255,255,0.05) inset;
+  transition:0.3s;
+}
+.task:hover{box-shadow:0 0 20px var(--glow) inset;}
+.task-left{display:flex;align-items:center;gap:14px}
+.toggle{
+  width:44px;height:44px;border-radius:12px;border:1px solid var(--muted-border);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;
+  transition:0.3s;
+}
+.toggle.completed{
+  border-color:var(--glow);
+  box-shadow:0 0 15px var(--glow),0 0 25px var(--accent2);
+  background:linear-gradient(145deg,rgba(0,255,255,0.05),rgba(0,200,255,0.02));
+}
+.task-title{font-weight:600;color:var(--accent2)}
+.task-sub{font-size:12px;color:var(--text-secondary);margin-top:4px}
+.xp-value{font-weight:700;color:var(--text-secondary)}
+.xp-value.completed{color:var(--accent)}
+
+.xp-bar{height:14px;border-radius:999px;background:#071014;border:1px solid rgba(255,255,255,0.02);overflow:hidden;margin-top:16px;box-shadow:0 0 10px var(--glow)}
+.xp-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--glow),var(--accent2));box-shadow:0 0 20px var(--glow)}
+
+.hud{display:flex;align-items:center;justify-content:space-between;margin-top:16px;color:var(--text-secondary)}
+.avatar{width:48px;height:48px;border-radius:12px;background:#071014;border:1px solid rgba(0,230,184,0.06);display:flex;align-items:center;justify-content:center}
+.avatar .dot{width:28px;height:28px;border-radius:6px;background:var(--glow);animation:pulse 2s infinite alternate}
+@keyframes pulse{0%{box-shadow:0 0 10px var(--glow),0 0 20px var(--accent2);}100%{box-shadow:0 0 20px var(--glow),0 0 40px var(--accent2);}}
+
+.footer-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.next-day{background:linear-gradient(90deg,var(--glow),var(--accent2));border-radius:12px;padding:10px 14px;border:none;color:#071014;font-weight:700;cursor:pointer;box-shadow:0 0 15px var(--glow),0 0 25px var(--accent2);transition:0.3s}
+.next-day:hover{box-shadow:0 0 25px var(--glow),0 0 40px var(--accent2)}
+.rank-badge{
+  padding:6px 14px;border-radius:999px;font-weight:800;letter-spacing:1px;
+  background:linear-gradient(145deg,var(--glow),var(--accent2));
+  color:#071014;box-shadow:0 0 15px var(--glow),0 0 25px var(--accent2);
+  animation:rankpulse 2s infinite alternate;
+}
+@keyframes rankpulse{0%{box-shadow:0 0 15px var(--glow),0 0 25px var(--accent2);}100%{box-shadow:0 0 25px var(--glow),0 0 40px var(--accent2);}}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:60}
+.modal{width:100%;max-width:700px;background:linear-gradient(180deg,#071014,#0b1113);border-radius:14px;padding:22px;border:1px solid rgba(0,230,184,0.12);box-shadow:0 0 50px var(--glow);text-align:center;color:var(--text-primary)}
+.modal h3{margin:12px 0 8px;font-size:22px}
+.modal p{color:var(--text-secondary);margin:0 0 14px}
+
+.controls{display:flex;gap:10px;align-items:center}
+.muted{font-size:13px;color:var(--text-secondary)}
+
+@media (max-width:640px){
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solo Leveling — Daily System (SAI)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>SYSTEM — DAILY QUEST</h1>
+      <div class="subtitle">Daily System Routine — complete tasks to claim rewards</div>
+    </div>
+
+    <div style="text-align:right">
+      <div style="font-size:12px;color:var(--text-secondary)">Day <span id="dayCounter">1</span></div>
+      <div style="margin-top:8px;background:#071014;border-radius:10px;padding:6px 10px;color:var(--accent);font-weight:700;margin-top:6px">
+        <span id="levelLabel">1</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="card" id="cardRoot">
+    <div class="card-head">
+      <div>
+        <div style="font-weight:800;font-size:16px">Daily System Routine</div>
+        <div id="progressText" class="muted" style="margin-top:6px">0/9 tasks completed • 0 XP</div>
+      </div>
+
+      <div class="controls">
+        <button class="small-btn" id="completeAllBtn">Complete All</button>
+        <button class="primary-btn" id="claimBtn">Claim (Don't Next Day)</button>
+      </div>
+    </div>
+
+    <ul class="tasks" id="tasksList"></ul>
+
+    <div style="margin-top:14px">
+      <div class="muted" style="font-size:13px;margin-bottom:6px">XP Progress</div>
+      <div class="xp-bar" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--text-secondary);">
+        <div id="xpCurrent">0 XP</div>
+        <div id="xpNeeded">100 XP to next level</div>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="avatar"><div class="dot"></div></div>
+        <div>
+          <div style="font-weight:800;color:var(--text-primary)" id="username">SAI</div>
+          <div class="muted" id="hudSub">Lv 1 • XP 0/100</div>
+        </div>
+      </div>
+
+      <div style="text-align:right">
+        <div class="muted">Rank</div>
+        <div id="rankBadge" class="rank-badge">F</div>
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <div>
+        <button class="next-day" id="nextDayBtn">Next Day — Save & Reset</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="small-btn" id="viewHistoryBtn">View History</button>
+        <button class="small-btn" id="resetBtn">Reset Day</button>
+      </div>
+    </div>
+  </div>
+
+  <footer style="margin-top:14px;text-align:center;color:var(--text-secondary);font-size:12px">
+    Tip: Press <strong>Next Day</strong> to save today's result to history and begin tomorrow's routine.
+  </footer>
+</div>
+
+<div id="modalRoot" style="display:none"></div>
+<div id="historyRoot" style="display:none"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
